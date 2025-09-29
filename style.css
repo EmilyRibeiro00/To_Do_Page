@@ -1,0 +1,290 @@
+/* ============================= */
+/*          Reset Básico         */
+/* ============================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #fdfaf5;
+  color: #333;
+  line-height: 1.6;
+  padding-top: 70px; 
+}
+
+/* ============================= */
+/*            Navbar             */
+/* ============================= */
+nav {
+  position: fixed; /* mantém a navbar fixa na tela, mesmo quando a página rola */
+  top: 0;          /* posiciona a navbar no topo da página */
+  left: 0;         /* posiciona a navbar na esquerda da página */
+  width: 100%;     /* faz a navbar ocupar toda a largura da tela */
+  background: #060c5a; /* cor de fundo azul bem escura */
+  color: #fff;         /* cor do texto (links, título) branca */
+  padding: 15px 30px;  /* espaço interno: 15px cima/baixo, 30px esquerda/direita */
+  display: flex;        /* define que os elementos internos serão flexíveis (flexbox) */
+  justify-content: space-between; /* distribui os itens com espaço entre eles (um no canto esquerdo, outro no direito) */
+  align-items: center; /* alinha verticalmente os itens ao centro da navbar */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2); /* cria sombra sutil abaixo da navbar para profundidade */
+  z-index: 1000;        /* garante que a navbar fique acima de outros elementos da página */
+}
+
+nav h1 {
+  font-size: 1.6rem;
+  font-style: italic;
+  font-family: 'Merriweather', cursive;
+  letter-spacing: 1px;
+}
+
+nav ul {
+  list-style: none;   /* Remove os marcadores padrão da lista */
+  display: flex;      /* Itens da lista alinhados horizontalmente */
+  gap: 20px;          /* Espaço entre os itens */
+}
+
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 15px;
+  background-color: #225ec5;
+  transition: 0.3s;
+}
+
+nav ul li a:hover {
+  color: #0e1580;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ============================= */
+/*      Estrutura das Seções     */
+/* ============================= */
+section {
+  position: relative;
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 25px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+section:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Cores */
+.background-sections {
+  background: #d0e7ff; 
+}
+
+/* ============================= */
+/*           Títulos             */
+/* ============================= */
+section h2 {
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+  font-style: italic;
+  text-align: center;
+  color: #000000;
+  letter-spacing: 0.5px;
+}
+
+/* ============================= */
+/*      Listas To Do / Goals     */
+/* ============================= */
+ul {
+  list-style: none;
+}
+
+ul li {
+  margin: 10px 0;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+ul li input {
+  margin-right: 10px;
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+/* ============================= */
+/*      Agenda do Dia (Table)    */
+/* ============================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+table td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  font-size: 0.95rem;
+}
+
+table td:first-child {
+  width: 80px;
+  font-weight: bold;
+  text-align: center;
+  background: #f7f7f7;
+}
+
+table input {
+  width: 95%;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 5px;
+  outline: none;
+  transition: 0.2s;
+}
+
+table input:focus {
+  border-color: #727272;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+/* ============================= */
+/*         Áreas de Texto        */
+/* ============================= */
+textarea {
+  padding: 12px;
+  font-size: 1rem;
+  resize: none;      
+  overflow: auto;     
+  min-height: 150px;  
+  max-height: 150px;  
+  min-width: 100%;   
+  max-width: 100%;  
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+
+textarea:focus {
+  border-color: #727272;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.3);
+}
+
+/* ============================= */
+/*            Botões             */
+/* ============================= */
+
+button {
+  position: absolute;      /* posiciona relativamente ao card */
+  top: 15px;               /* distância do topo do card */
+  right: 15px;             /* distância da direita do card */
+  background-color: #1e70ff; /* cor azul do botão */
+  color: #fff;               /* cor do texto */
+  border: none;              /* remove a borda padrão */
+  border-radius: 50px;       /* cantos arredondados */
+  padding: 10px 20px;        /* espaçamento interno */
+  cursor: pointer;           /* muda o cursor para mãozinha */
+  outline: none;             /* remove o contorno ao clicar */
+  transition: background-color 0.3s;
+}
+
+button:focus {
+  outline: none;             /* remove o contorno ao focar */
+  box-shadow: none;          /* remove sombra de foco, se houver */
+}
+
+button:hover {
+  background-color: #1565c0; /* azul mais escuro ao passar o mouse */
+}
+
+/* ============================= */
+/*             Modal             */
+/* ============================= */
+.modal {
+  display: none; /* inicialmente escondido */
+  position: fixed; /* fixa na tela inteira */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  justify-content: center; /* centraliza horizontal e vertical */
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal-content {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative; /* mantém o X de fechar */
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-family: inherit;
+}
+
+.modal-content .buttons {
+  display: flex;
+  justify-content: center; /* centraliza os botões horizontalmente */
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.modal-content .buttons button {
+  position: static; /* posição estática */
+  background-color: #1e70ff;
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.3s;
+}
+
+.modal-content .buttons button:hover {
+  background-color: #1565c0;
+}
+
+/* Botão de fechar (X) permanece absoluto */
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 25px;
+  cursor: pointer;
+  color: #333;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.close:hover {
+  color: #ff0000;
+}
